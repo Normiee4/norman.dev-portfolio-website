@@ -1,26 +1,264 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
+/* Semantic tokens consumed by shadcn/ui primitives. Values live in :root/.dark below. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* DESIGN.md §1 — full palette (50-900, all 6 scales) + fonts + scales + pixel shadows */
+@theme {
+  --font-sans: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, "Courier New", monospace;
+  --font-display: var(--font-silkscreen), ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: var(--font-press-start), ui-monospace, "Courier New", monospace;
+  --font-heading: var(--font-silkscreen), ui-sans-serif, system-ui, sans-serif;
+
+  --color-sky-50: #f0f8fc;
+  --color-sky-100: #dceef7;
+  --color-sky-200: #b8ddf0;
+  --color-sky-300: #8fc9e8;
+  --color-sky-400: #6bb6de;
+  --color-sky-500: #4a9fd4;
+  --color-sky-600: #3a82b3;
+  --color-sky-700: #2c6690;
+  --color-sky-800: #1f4a6d;
+  --color-sky-900: #14324a;
+
+  --color-cloud-50: #ffffff;
+  --color-cloud-100: #fdfbf6;
+  --color-cloud-200: #f9f4ea;
+  --color-cloud-300: #f3ecda;
+  --color-cloud-400: #e8dfc5;
+  --color-cloud-500: #dacea9;
+  --color-cloud-600: #bdaf8c;
+  --color-cloud-700: #9a8e6e;
+  --color-cloud-800: #766d54;
+  --color-cloud-900: #524c3b;
+
+  --color-coral-50: #fff1ec;
+  --color-coral-100: #ffdcd0;
+  --color-coral-200: #ffb8a3;
+  --color-coral-300: #ff9075;
+  --color-coral-400: #ff6f4d;
+  --color-coral-500: #f0532e;
+  --color-coral-600: #cc3f1f;
+  --color-coral-700: #a32f16;
+  --color-coral-800: #7a210f;
+  --color-coral-900: #52150a;
+
+  --color-mint-50: #effcf6;
+  --color-mint-100: #d3f7e6;
+  --color-mint-200: #a6efce;
+  --color-mint-300: #78e4b4;
+  --color-mint-400: #4fd79b;
+  --color-mint-500: #2ebd80;
+  --color-mint-600: #229864;
+  --color-mint-700: #19754c;
+  --color-mint-800: #125338;
+  --color-mint-900: #0b3524;
+
+  --color-gold-50: #fffaeb;
+  --color-gold-100: #fff0c2;
+  --color-gold-200: #ffe08f;
+  --color-gold-300: #ffce5c;
+  --color-gold-400: #ffbd33;
+  --color-gold-500: #f5a623;
+  --color-gold-600: #d3860f;
+  --color-gold-700: #a9670c;
+  --color-gold-800: #7f4c0a;
+  --color-gold-900: #543107;
+
+  --color-ink-50: #eef1f5;
+  --color-ink-100: #d3dae3;
+  --color-ink-200: #a8b5c6;
+  --color-ink-300: #7c8fa8;
+  --color-ink-400: #566b87;
+  --color-ink-500: #35506d;
+  --color-ink-600: #293f57;
+  --color-ink-700: #1e2e40;
+  --color-ink-800: #141f2c;
+  --color-ink-900: #0b121a;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  --shadow-pixel: 4px 4px 0 0 var(--color-ink-900);
+  --shadow-pixel-lg: 6px 6px 0 0 var(--color-ink-900);
+  --shadow-pixel-sm: 2px 2px 0 0 var(--color-ink-900);
+}
+
+:root {
+  --background: var(--color-sky-100);
+  --foreground: var(--color-ink-800);
+  --card: var(--color-cloud-50);
+  --card-foreground: var(--color-ink-800);
+  --popover: var(--color-cloud-50);
+  --popover-foreground: var(--color-ink-800);
+  --primary: var(--color-coral-500);
+  --primary-foreground: var(--color-ink-900);
+  --secondary: var(--color-cloud-200);
+  --secondary-foreground: var(--color-ink-800);
+  --muted: var(--color-cloud-200);
+  --muted-foreground: var(--color-ink-600);
+  --accent: var(--color-cloud-200);
+  --accent-foreground: var(--color-ink-900);
+  --destructive: var(--color-coral-600);
+  --border: var(--color-ink-900);
+  --input: var(--color-ink-900);
+  --ring: var(--color-gold-500);
+  --chart-1: var(--color-sky-500);
+  --chart-2: var(--color-coral-500);
+  --chart-3: var(--color-gold-500);
+  --chart-4: var(--color-mint-500);
+  --chart-5: var(--color-ink-500);
+  --radius: 0px;
+  --sidebar: var(--color-cloud-50);
+  --sidebar-foreground: var(--color-ink-800);
+  --sidebar-primary: var(--color-ink-900);
+  --sidebar-primary-foreground: var(--color-cloud-50);
+  --sidebar-accent: var(--color-cloud-200);
+  --sidebar-accent-foreground: var(--color-ink-800);
+  --sidebar-border: var(--color-ink-900);
+  --sidebar-ring: var(--color-gold-500);
+}
+
+/* The site ships bright by design (DESIGN.md §0). Keep .dark mapped to the
+   same palette so the dark variant stays on-theme if ever toggled. */
+.dark {
+  --background: var(--color-sky-200);
+  --foreground: var(--color-ink-900);
+  --card: var(--color-cloud-100);
+  --card-foreground: var(--color-ink-900);
+  --popover: var(--color-cloud-100);
+  --popover-foreground: var(--color-ink-900);
+  --primary: var(--color-coral-500);
+  --primary-foreground: var(--color-ink-900);
+  --secondary: var(--color-cloud-300);
+  --secondary-foreground: var(--color-ink-900);
+  --muted: var(--color-cloud-300);
+  --muted-foreground: var(--color-ink-700);
+  --accent: var(--color-cloud-300);
+  --accent-foreground: var(--color-ink-900);
+  --destructive: var(--color-coral-600);
+  --border: var(--color-ink-900);
+  --input: var(--color-ink-900);
+  --ring: var(--color-gold-500);
+}
+
+@utility pixel-notch {
+  clip-path: polygon(
+    0 8px,
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%
+  );
+}
+
+@utility pixel-notch-sm {
+  clip-path: polygon(
+    0 4px,
+    4px 0,
+    100% 0,
+    100% calc(100% - 4px),
+    calc(100% - 4px) 100%,
+    0 100%
+  );
+}
+
+@utility pixelated {
+  image-rendering: pixelated;
+}
+
+@utility scrollbar-hide {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+    scroll-snap-type: y proximity;
+  }
+  body {
+    @apply bg-sky-100 text-ink-800;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  ::selection {
+    background-color: var(--color-gold-200);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold-500);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
 }
