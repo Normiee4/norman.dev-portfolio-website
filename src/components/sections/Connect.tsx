@@ -48,13 +48,12 @@ export default function Connect() {
           eyebrow={connect.eyebrow}
           lead={connect.headingLead}
           accent={connect.headingAccent}
-          tone="dark"
         />
 
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.2fr]">
           <Reveal delay={0.05}>
             <div className="flex h-full flex-col justify-between gap-8">
-              <p className="max-w-md text-base leading-relaxed text-cloud-100">
+              <p className="max-w-md text-base leading-relaxed text-ink-700">
                 {connect.intro}
               </p>
 
@@ -65,9 +64,9 @@ export default function Connect() {
                     href={link.href}
                     target={link.href.startsWith("http") ? "_blank" : undefined}
                     rel="noreferrer"
-                    className="inline-flex w-fit items-center gap-3 border-[3px] border-cloud-50 bg-ink-900 px-4 py-2.5 font-pixel text-[9px] uppercase text-cloud-50 shadow-pixel-sm transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-ink-800"
+                    className="inline-flex w-fit items-center gap-3 rounded-lg border border-cloud-400 bg-cloud-50 px-4 py-2.5 text-sm font-medium text-ink-900 shadow-card-sm transition-[border-color,background-color,color,transform] duration-150 hover:-translate-y-0.5 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
                   >
-                    <SocialIcon kind={link.icon} className="h-12 w-12" />
+                    <SocialIcon kind={link.icon} className="h-5 w-5" />
                     {link.label}
                   </a>
                 ))}
@@ -78,13 +77,13 @@ export default function Connect() {
           <Reveal delay={0.1}>
             <form
               onSubmit={handleSubmit}
-              className="pixel-notch border-[3px] border-ink-900 bg-cloud-50 p-6 shadow-pixel md:p-8"
+              className="rounded-2xl border border-cloud-400 bg-cloud-50 p-6 shadow-card md:p-8"
             >
               <div className="flex flex-col gap-5">
                 <div className="flex flex-col gap-2">
                   <Label
                     htmlFor="name"
-                    className="font-pixel text-[9px] uppercase text-ink-700"
+                    className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-ink-700"
                   >
                     Name
                   </Label>
@@ -94,14 +93,14 @@ export default function Connect() {
                     required
                     maxLength={80}
                     placeholder="Ada Lovelace"
-                    className="rounded-none border-2 border-ink-900 bg-cloud-100 px-3 py-2 h-auto text-ink-900 placeholder:text-ink-300"
+                    className="rounded-lg border-cloud-400 bg-cloud-100 px-3 py-2 h-auto text-ink-900 placeholder:text-ink-400"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <Label
                     htmlFor="email"
-                    className="font-pixel text-[9px] uppercase text-ink-700"
+                    className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-ink-700"
                   >
                     Email
                   </Label>
@@ -112,14 +111,14 @@ export default function Connect() {
                     required
                     maxLength={120}
                     placeholder="ada@example.com"
-                    className="rounded-none border-2 border-ink-900 bg-cloud-100 px-3 py-2 h-auto text-ink-900 placeholder:text-ink-300"
+                    className="rounded-lg border-cloud-400 bg-cloud-100 px-3 py-2 h-auto text-ink-900 placeholder:text-ink-400"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <Label
                     htmlFor="message"
-                    className="font-pixel text-[9px] uppercase text-ink-700"
+                    className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-ink-700"
                   >
                     Message
                   </Label>
@@ -130,7 +129,7 @@ export default function Connect() {
                     maxLength={2000}
                     rows={5}
                     placeholder="Tell me about the role or project..."
-                    className="rounded-none border-2 border-ink-900 bg-cloud-100 px-3 py-2 text-ink-900 placeholder:text-ink-300"
+                    className="rounded-lg border-cloud-400 bg-cloud-100 px-3 py-2 text-ink-900 placeholder:text-ink-400"
                   />
                 </div>
 
@@ -138,18 +137,18 @@ export default function Connect() {
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="inline-flex justify-center border-[3px] border-ink-900 bg-coral-500 px-4 py-3 font-pixel text-[10px] uppercase text-ink-900 shadow-pixel transition-colors hover:bg-coral-400 active:translate-x-[2px] active:translate-y-[2px] active:shadow-pixel-sm disabled:pointer-events-none disabled:opacity-50"
+                    className="inline-flex justify-center rounded-lg bg-ink-900 px-4 py-3 text-sm font-semibold text-cloud-50 shadow-card-sm transition-[background-color,transform,box-shadow] duration-150 hover:bg-ink-700 hover:shadow-card active:translate-y-px disabled:pointer-events-none disabled:opacity-50"
                   >
                     {status === "sending" ? "Sending..." : "Send message"}
                   </button>
 
                   {status === "sent" && (
-                    <p className="font-pixel text-[9px] uppercase text-mint-700">
+                    <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-red-600">
                       Message sent — talk soon!
                     </p>
                   )}
                   {status === "error" && (
-                    <p className="font-pixel text-[9px] uppercase text-coral-600">
+                    <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-red-600">
                       Something went wrong. Try emailing me directly.
                     </p>
                   )}

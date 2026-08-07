@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SkyLayer from "@/components/pixel/SkyLayer";
-import { quicksand, silkscreen, pressStart2p, spaceMono } from "./fonts";
+import { spaceGrotesk, inter, spaceMono } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,9 +15,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${silkscreen.variable} ${pressStart2p.variable} ${quicksand.variable} ${spaceMono.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${spaceMono.variable} h-full antialiased`}
     >
-      <body className="relative flex min-h-full flex-col bg-sky-100 text-ink-800">
+      <body className="relative flex min-h-full flex-col bg-cloud-100 text-ink-900">
         <SkyLayer />
         {children}
       </body>

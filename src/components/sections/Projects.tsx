@@ -1,41 +1,133 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
-import { projects } from "@/lib/content";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { projects, type Project } from "@/lib/content";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/motion/Reveal";
-import Cloud from "@/components/pixel/Cloud";
-
-function Chevron({ direction }: { direction: "left" | "right" }) {
-  return (
-    <svg
-      viewBox="0 0 8 8"
-      aria-hidden="true"
-      className="h-3 w-3"
-      shapeRendering="crispEdges"
-    >
-      <g fill="currentColor">
-        {direction === "left" ? (
-          <>
-            <rect x="1" y="3" width="2" height="2" />
-            <rect x="3" y="2" width="2" height="2" />
-            <rect x="3" y="4" width="2" height="2" />
-          </>
-        ) : (
-          <>
-            <rect x="5" y="3" width="2" height="2" />
-            <rect x="3" y="2" width="2" height="2" />
-            <rect x="3" y="4" width="2" height="2" />
-          </>
-        )}
-      </g>
-    </svg>
-  );
-}
 
 const arrowClasses =
-  "flex h-10 w-10 items-center justify-center border-[3px] border-ink-900 bg-cloud-50 text-ink-900 shadow-pixel-sm transition-colors hover:bg-gold-100 active:translate-x-[1px] active:translate-y-[1px] disabled:pointer-events-none disabled:opacity-40";
+  "flex h-10 w-10 items-center justify-center rounded-lg border border-cloud-400 bg-cloud-50 text-ink-700 shadow-card-sm transition-[border-color,background-color,color] duration-150 hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-40";
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const reduceMotion = useReducedMotion() ?? false;
+  const [featuresOpen, setFeaturesOpen] = useState(false);
+
+  return (
+    <Reveal
+      delay={index * 0.06}
+      className="w-[85%] max-w-md shrink-0 snap-start"
+    >
+      <article
+        data-card
+        className="flex h-full flex-col rounded-2xl border border-cloud-400 bg-cloud-50 p-7 shadow-card transition-[box-shadow,transform] duration-150 hover:-translate-y-1 hover:shadow-card-lg"
+      >
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-ink-500">
+            {project.kind}
+          </p>
+          {project.live && (
+            <span className="rounded-md bg-red-500 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-cloud-50">
+              Live
+            </span>
+          )}
+        </div>
+
+        <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-ink-900">
+          {project.name}
+        </h3>
+        <p className="mt-1 font-mono text-xs font-bold uppercase tracking-[0.15em] text-red-600">
+          {project.role}
+        </p>
+
+        <div className="mt-5 flex flex-col gap-5">
+          <div>
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink-500">
+              Problem
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-ink-700">
+              {project.problem}
+            </p>
+          </div>
+
+          <div>
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink-500">
+              Solution
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-ink-900">
+              {project.purpose}
+            </p>
+          </div>
+
+          <div>
+            <button
+              type="button"
+              onClick={() => setFeaturesOpen((v) => !v)}
+              aria-expanded={featuresOpen}
+              aria-controls={`features-${project.name}`}
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-red-600 transition-colors hover:text-red-700"
+            >
+              Key features ({project.highlights.length})
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-150 ${
+                  featuresOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            <AnimatePresence initial={false}>
+              {featuresOpen && (
+                <motion.ul
+                  id={`features-${project.name}`}
+                  initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className="mt-2 flex flex-col gap-2 overflow-hidden"
+                >
+                  {project.highlights.map((item) => (
+                    <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-ink-700">
+                      <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-red-600" />
+                      {item}
+                    </li>
+                  ))}
+                </motion.ul>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+
+        <p className="mt-5 flex-1 text-sm leading-relaxed text-ink-600">
+          {project.summary}
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-2">
+          {project.stack.map((tech) => (
+            <span
+              key={tech}
+              className="rounded-md border border-cloud-300 bg-cloud-100 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-700"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {project.live && project.url && (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-6 inline-flex items-center justify-center gap-1.5 rounded-lg bg-ink-900 px-4 py-2.5 text-sm font-semibold text-cloud-50 shadow-card-sm transition-[background-color,transform,box-shadow] duration-150 hover:bg-ink-700 hover:shadow-card"
+          >
+            View project
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        )}
+      </article>
+    </Reveal>
+  );
+}
 
 export default function Projects() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -86,7 +178,7 @@ export default function Projects() {
               disabled={index === 0}
               className={arrowClasses}
             >
-              <Chevron direction="left" />
+              <ArrowLeft className="h-5 w-5" />
             </button>
             <button
               type="button"
@@ -95,7 +187,7 @@ export default function Projects() {
               disabled={index === total - 1}
               className={arrowClasses}
             >
-              <Chevron direction="right" />
+              <ArrowRight className="h-5 w-5" />
             </button>
           </div>
         </div>
@@ -106,64 +198,8 @@ export default function Projects() {
           className="scrollbar-hide mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4"
         >
           {projects.items.map((project, i) => (
-            <Reveal
-              key={project.name}
-              delay={i * 0.06}
-              className="w-[85%] max-w-md shrink-0 snap-start"
-            >
-              <article
-                data-card
-                className="pixel-notch relative h-full border-[3px] border-ink-900 bg-cloud-50 p-3 shadow-pixel transition-[box-shadow,transform] duration-150 hover:-translate-y-1 hover:shadow-pixel-lg"
-              >
-              <Cloud className="absolute right-3 top-3 h-6 w-9 text-cloud-400" />
-              <div className="flex h-full min-h-[320px] flex-col border-2 border-cloud-300 bg-cloud-100 p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="font-pixel text-[9px] uppercase text-ink-600">
-                    {project.kind}
-                  </p>
-                  {project.live && (
-                    <span className="border-2 border-ink-900 bg-mint-500 px-2 py-0.5 font-pixel text-[8px] uppercase text-ink-900">
-                      Live
-                    </span>
-                  )}
-                </div>
-
-                <h3 className="mt-3 font-display text-2xl font-bold uppercase tracking-[0.02em] text-ink-900">
-                  {project.name}
-                </h3>
-                <p className="mt-1 font-pixel text-[9px] uppercase text-coral-600">
-                  {project.role}
-                </p>
-
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-ink-800">
-                  {project.summary}
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="border-2 border-ink-900 bg-cloud-50 px-2 py-1 font-pixel text-[8px] uppercase text-ink-800"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                {project.live && project.url && (
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-6 inline-flex justify-center border-[3px] border-ink-900 bg-coral-500 px-4 py-2.5 font-pixel text-[9px] uppercase text-ink-900 shadow-pixel-sm transition-[box-shadow,transform,background-color] duration-100 hover:bg-coral-400 active:translate-x-[2px] active:translate-y-[2px] active:shadow-pixel-sm"
-                  >
-                    View project
-                  </a>
-                )}
-              </div>
-            </article>
-          </Reveal>
-        ))}
+            <ProjectCard key={project.name} project={project} index={i} />
+          ))}
         </div>
 
         <div className="mt-6 flex items-center justify-center gap-2">
@@ -173,8 +209,8 @@ export default function Projects() {
               type="button"
               aria-label={`Go to project ${i + 1}`}
               onClick={() => scrollToIndex(i)}
-              className={`h-3 w-3 border-2 border-ink-900 transition-colors ${
-                i === index ? "bg-coral-500" : "bg-cloud-50 hover:bg-gold-100"
+              className={`h-2 w-2 rounded-full transition-colors ${
+                i === index ? "bg-red-600" : "bg-cloud-400 hover:bg-cloud-500"
               }`}
             />
           ))}

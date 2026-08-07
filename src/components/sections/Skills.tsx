@@ -18,15 +18,15 @@ export default function Skills() {
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {skills.groups.map((group, i) => (
             <Reveal key={group.title} delay={i * 0.08}>
-              <div className="pixel-notch flex h-full flex-col border-[3px] border-ink-900 bg-cloud-50 p-5 shadow-pixel transition-[box-shadow,transform] duration-150 hover:-translate-y-1 hover:shadow-pixel-lg">
-                <h3 className="border-b-[3px] border-ink-900 pb-3 font-display text-lg font-bold uppercase tracking-[0.02em] text-ink-900">
+              <div className="flex h-full flex-col rounded-2xl border border-cloud-400 bg-cloud-50 p-6 shadow-card transition-[box-shadow,transform] duration-150 hover:-translate-y-1 hover:shadow-card-lg">
+                <h3 className="pb-3 font-display text-lg font-bold tracking-tight text-ink-900">
                   {group.title}
                 </h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
+                <ul className="mt-2 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="border-2 border-ink-900 bg-cloud-100 px-2.5 py-1.5 font-pixel text-[8px] uppercase text-ink-800 transition-[background-color,transform] duration-150 hover:-translate-y-px hover:bg-gold-100"
+                      className="rounded-md border border-cloud-300 bg-cloud-100 px-2.5 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-ink-700 transition-[background-color,border-color] duration-150 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
                     >
                       {item}
                     </li>

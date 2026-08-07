@@ -57,7 +57,7 @@ export default function TypingText({
       <span aria-hidden="true">{reduceMotion ? words[0] : text}</span>
       <span
         aria-hidden="true"
-        className="ml-1 inline-block h-[0.9em] w-[0.55em] animate-pulse bg-coral-500 align-[-0.05em] motion-reduce:animate-none"
+        className="ml-1 inline-block h-[0.9em] w-[0.55em] animate-pulse bg-red-600 align-[-0.05em] motion-reduce:animate-none"
       />
       <span className="sr-only">{words.join(", ")}</span>
     </span>

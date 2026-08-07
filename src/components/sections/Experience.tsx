@@ -2,32 +2,6 @@ import { experience, achievements } from "@/lib/content";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/motion/Reveal";
 
-function QuestIcon() {
-  return (
-    <svg
-      viewBox="0 0 8 8"
-      aria-hidden="true"
-      className="h-3 w-3"
-      shapeRendering="crispEdges"
-    >
-      <g fill="currentColor">
-        <rect x="3" y="1" width="1" height="1" />
-        <rect x="3" y="2" width="1" height="1" />
-        <rect x="4" y="2" width="1" height="1" />
-        <rect x="5" y="3" width="1" height="1" />
-        <rect x="2" y="3" width="1" height="1" />
-        <rect x="3" y="4" width="1" height="1" />
-        <rect x="4" y="4" width="1" height="1" />
-        <rect x="3" y="5" width="1" height="1" />
-        <rect x="3" y="6" width="1" height="1" />
-        <rect x="2" y="2" width="1" height="1" />
-        <rect x="2" y="4" width="1" height="1" />
-        <rect x="4" y="4" width="1" height="1" />
-      </g>
-    </svg>
-  );
-}
-
 export default function Experience() {
   return (
     <section
@@ -41,16 +15,16 @@ export default function Experience() {
           accent={experience.headingAccent}
         />
 
-        <div className="pixel-notch mt-10 border-[3px] border-ink-900 bg-cloud-50 p-6 shadow-pixel md:p-8">
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b-[3px] border-ink-900 pb-6">
+        <div className="mt-10 rounded-2xl border border-cloud-400 bg-cloud-50 p-6 shadow-card md:p-8">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-cloud-300 pb-6">
             <div>
-              <p className="font-pixel text-[9px] uppercase text-coral-600">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-red-600">
                 {experience.period}
               </p>
-              <h3 className="mt-2 font-display text-xl font-bold uppercase tracking-[0.02em] text-ink-900 sm:text-2xl">
+              <h3 className="mt-2 font-display text-xl font-bold tracking-tight text-ink-900 sm:text-2xl">
                 {experience.role}
               </h3>
-              <p className="mt-1 text-sm font-semibold text-ink-700">
+              <p className="mt-1 text-sm font-medium text-ink-600">
                 {experience.company}
               </p>
             </div>
@@ -58,7 +32,7 @@ export default function Experience() {
               {experience.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="border-2 border-ink-900 bg-cloud-100 px-2 py-1 font-pixel text-[8px] uppercase text-ink-800"
+                  className="rounded-md border border-cloud-300 bg-cloud-100 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-700"
                 >
                   {tech}
                 </span>
@@ -71,18 +45,16 @@ export default function Experience() {
               <Reveal key={item.tag} delay={i * 0.06}>
                 <li className="flex gap-4">
                   <div className="flex flex-col items-center">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border-2 border-ink-900 bg-gold-100 text-ink-900">
-                      <QuestIcon />
-                    </span>
+                    <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-red-600" />
                     {i < experience.highlights.length - 1 && (
-                      <span className="w-[3px] flex-1 bg-ink-900" />
+                      <span className="w-px flex-1 bg-cloud-400" />
                     )}
                   </div>
                   <div className="pb-1">
-                    <p className="font-pixel text-[9px] uppercase text-coral-600">
+                    <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-ink-900">
                       {item.tag}
                     </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-ink-800">
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink-700">
                       {item.text}
                     </p>
                   </div>
@@ -95,12 +67,12 @@ export default function Experience() {
 
       <Reveal>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <p className="font-pixel text-[9px] uppercase text-ink-600">
-            Quest bonus:
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-ink-500">
+            {achievements.headingLead}
           </p>
           {achievements.items.map((item, i) => (
             <Reveal key={item} delay={i * 0.04}>
-              <span className="border-2 border-ink-900 bg-mint-100 px-3 py-1.5 font-pixel text-[8px] uppercase text-ink-800 transition-[background-color,transform] duration-150 hover:-translate-y-px hover:bg-mint-200">
+              <span className="rounded-md border border-cloud-300 bg-cloud-50 px-3 py-1.5 text-xs font-medium text-ink-700 transition-[background-color,border-color] duration-150 hover:border-red-200 hover:bg-red-50">
                 {item}
               </span>
             </Reveal>

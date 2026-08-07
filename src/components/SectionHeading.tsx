@@ -16,26 +16,21 @@ export default function SectionHeading({
   const alignClass =
     align === "center" ? "items-center text-center" : "items-start text-left";
 
-  const pillClass =
-    tone === "dark"
-      ? "border-2 border-cloud-50 bg-ink-900 text-cloud-50 shadow-pixel-sm"
-      : "border-2 border-ink-900 bg-cloud-50 text-ink-800 shadow-pixel-sm";
+  const eyebrowClass =
+    tone === "dark" ? "text-red-400" : "text-red-600";
 
-  const headingClass =
-    tone === "dark"
-      ? "text-cloud-50"
-      : "text-ink-900";
+  const headingClass = tone === "dark" ? "text-cloud-50" : "text-ink-900";
 
   return (
-    <div className={`flex flex-col gap-4 ${alignClass}`}>
-      <p className={`pixel-notch-sm inline-block px-4 py-2 font-pixel text-[10px] uppercase ${pillClass}`}>
+    <div className={`flex flex-col gap-3 ${alignClass}`}>
+      <p className={`font-mono text-xs font-bold uppercase tracking-[0.2em] ${eyebrowClass}`}>
         {eyebrow}
       </p>
       <h2
-        className={`font-display text-3xl font-bold uppercase leading-tight tracking-[0.02em] sm:text-4xl ${headingClass}`}
+        className={`font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl ${headingClass}`}
       >
         {lead}{" "}
-        {accent && <span className="text-coral-500">{accent}</span>}
+        {accent && <span className="text-red-600">{accent}</span>}
       </h2>
     </div>
   );

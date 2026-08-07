@@ -46,79 +46,49 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* DESIGN.md §1 — full palette (50-900, all 6 scales) + fonts + scales + pixel shadows */
+/* Red/Black/White brand system — Red is the accent, Ink is the structural
+   primary, Cloud is the white surface family. */
 @theme {
-  --font-sans: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-space-mono), ui-monospace, "Courier New", monospace;
-  --font-display: var(--font-silkscreen), ui-sans-serif, system-ui, sans-serif;
-  --font-pixel: var(--font-press-start), ui-monospace, "Courier New", monospace;
-  --font-heading: var(--font-silkscreen), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 
-  --color-sky-50: #f0f8fc;
-  --color-sky-100: #dceef7;
-  --color-sky-200: #b8ddf0;
-  --color-sky-300: #8fc9e8;
-  --color-sky-400: #6bb6de;
-  --color-sky-500: #4a9fd4;
-  --color-sky-600: #3a82b3;
-  --color-sky-700: #2c6690;
-  --color-sky-800: #1f4a6d;
-  --color-sky-900: #14324a;
+  /* Brand red (crimson) — accent, CTAs, highlights */
+  --color-red-50: #fdf2f4;
+  --color-red-100: #fae2e5;
+  --color-red-200: #f5c6cb;
+  --color-red-300: #ed9ba5;
+  --color-red-400: #e56a79;
+  --color-red-500: #e63946;
+  --color-red-600: #c92a37;
+  --color-red-700: #a3222d;
+  --color-red-800: #7b1a24;
+  --color-red-900: #4e1017;
 
+  /* Ink (near-black neutrals) — text, structure, primary brand */
+  --color-ink-50: #f5f6f7;
+  --color-ink-100: #e9ebee;
+  --color-ink-200: #d4d8de;
+  --color-ink-300: #aeb5c0;
+  --color-ink-400: #878f9d;
+  --color-ink-500: #636b7a;
+  --color-ink-600: #474e5b;
+  --color-ink-700: #333a45;
+  --color-ink-800: #20252d;
+  --color-ink-900: #101114;
+
+  /* Cloud (white surfaces) — base background, card surfaces */
   --color-cloud-50: #ffffff;
-  --color-cloud-100: #fdfbf6;
-  --color-cloud-200: #f9f4ea;
-  --color-cloud-300: #f3ecda;
-  --color-cloud-400: #e8dfc5;
-  --color-cloud-500: #dacea9;
-  --color-cloud-600: #bdaf8c;
-  --color-cloud-700: #9a8e6e;
-  --color-cloud-800: #766d54;
-  --color-cloud-900: #524c3b;
-
-  --color-coral-50: #fff1ec;
-  --color-coral-100: #ffdcd0;
-  --color-coral-200: #ffb8a3;
-  --color-coral-300: #ff9075;
-  --color-coral-400: #ff6f4d;
-  --color-coral-500: #f0532e;
-  --color-coral-600: #cc3f1f;
-  --color-coral-700: #a32f16;
-  --color-coral-800: #7a210f;
-  --color-coral-900: #52150a;
-
-  --color-mint-50: #effcf6;
-  --color-mint-100: #d3f7e6;
-  --color-mint-200: #a6efce;
-  --color-mint-300: #78e4b4;
-  --color-mint-400: #4fd79b;
-  --color-mint-500: #2ebd80;
-  --color-mint-600: #229864;
-  --color-mint-700: #19754c;
-  --color-mint-800: #125338;
-  --color-mint-900: #0b3524;
-
-  --color-gold-50: #fffaeb;
-  --color-gold-100: #fff0c2;
-  --color-gold-200: #ffe08f;
-  --color-gold-300: #ffce5c;
-  --color-gold-400: #ffbd33;
-  --color-gold-500: #f5a623;
-  --color-gold-600: #d3860f;
-  --color-gold-700: #a9670c;
-  --color-gold-800: #7f4c0a;
-  --color-gold-900: #543107;
-
-  --color-ink-50: #eef1f5;
-  --color-ink-100: #d3dae3;
-  --color-ink-200: #a8b5c6;
-  --color-ink-300: #7c8fa8;
-  --color-ink-400: #566b87;
-  --color-ink-500: #35506d;
-  --color-ink-600: #293f57;
-  --color-ink-700: #1e2e40;
-  --color-ink-800: #141f2c;
-  --color-ink-900: #0b121a;
+  --color-cloud-100: #fcfcfd;
+  --color-cloud-200: #f7f7f9;
+  --color-cloud-300: #efeff2;
+  --color-cloud-400: #e4e5e9;
+  --color-cloud-500: #d5d7dc;
+  --color-cloud-600: #b9bbc3;
+  --color-cloud-700: #9497a1;
+  --color-cloud-800: #6b6e79;
+  --color-cloud-900: #454752;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -135,93 +105,68 @@
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
 
-  --shadow-pixel: 4px 4px 0 0 var(--color-ink-900);
-  --shadow-pixel-lg: 6px 6px 0 0 var(--color-ink-900);
-  --shadow-pixel-sm: 2px 2px 0 0 var(--color-ink-900);
+  /* Soft, blurred shadows — modern professional depth */
+  --shadow-card: 0 1px 2px rgb(16 17 20 / 0.05), 0 10px 30px -12px rgb(16 17 20 / 0.12);
+  --shadow-card-lg: 0 2px 4px rgb(16 17 20 / 0.06), 0 20px 48px -16px rgb(16 17 20 / 0.18);
+  --shadow-card-sm: 0 1px 3px rgb(16 17 20 / 0.08);
 }
 
 :root {
-  --background: var(--color-sky-100);
-  --foreground: var(--color-ink-800);
+  --background: var(--color-cloud-100);
+  --foreground: var(--color-ink-900);
   --card: var(--color-cloud-50);
-  --card-foreground: var(--color-ink-800);
+  --card-foreground: var(--color-ink-900);
   --popover: var(--color-cloud-50);
-  --popover-foreground: var(--color-ink-800);
-  --primary: var(--color-coral-500);
-  --primary-foreground: var(--color-ink-900);
+  --popover-foreground: var(--color-ink-900);
+  --primary: var(--color-red-500);
+  --primary-foreground: var(--color-cloud-50);
   --secondary: var(--color-cloud-200);
-  --secondary-foreground: var(--color-ink-800);
+  --secondary-foreground: var(--color-ink-900);
   --muted: var(--color-cloud-200);
   --muted-foreground: var(--color-ink-600);
   --accent: var(--color-cloud-200);
   --accent-foreground: var(--color-ink-900);
-  --destructive: var(--color-coral-600);
-  --border: var(--color-ink-900);
-  --input: var(--color-ink-900);
-  --ring: var(--color-gold-500);
-  --chart-1: var(--color-sky-500);
-  --chart-2: var(--color-coral-500);
-  --chart-3: var(--color-gold-500);
-  --chart-4: var(--color-mint-500);
-  --chart-5: var(--color-ink-500);
-  --radius: 0px;
+  --destructive: var(--color-red-600);
+  --border: var(--color-cloud-400);
+  --input: var(--color-cloud-400);
+  --ring: var(--color-red-500);
+  --chart-1: var(--color-red-500);
+  --chart-2: var(--color-ink-900);
+  --chart-3: var(--color-red-300);
+  --chart-4: var(--color-ink-500);
+  --chart-5: var(--color-cloud-600);
+  --radius: 0.625rem;
   --sidebar: var(--color-cloud-50);
-  --sidebar-foreground: var(--color-ink-800);
+  --sidebar-foreground: var(--color-ink-900);
   --sidebar-primary: var(--color-ink-900);
   --sidebar-primary-foreground: var(--color-cloud-50);
   --sidebar-accent: var(--color-cloud-200);
-  --sidebar-accent-foreground: var(--color-ink-800);
-  --sidebar-border: var(--color-ink-900);
-  --sidebar-ring: var(--color-gold-500);
+  --sidebar-accent-foreground: var(--color-ink-900);
+  --sidebar-border: var(--color-cloud-400);
+  --sidebar-ring: var(--color-red-500);
 }
 
-/* The site ships bright by design (DESIGN.md §0). Keep .dark mapped to the
-   same palette so the dark variant stays on-theme if ever toggled. */
+/* The site ships light by design. Keep .dark on the same brand so the
+   dark variant stays on-theme if ever toggled. */
 .dark {
-  --background: var(--color-sky-200);
-  --foreground: var(--color-ink-900);
-  --card: var(--color-cloud-100);
-  --card-foreground: var(--color-ink-900);
-  --popover: var(--color-cloud-100);
-  --popover-foreground: var(--color-ink-900);
-  --primary: var(--color-coral-500);
-  --primary-foreground: var(--color-ink-900);
-  --secondary: var(--color-cloud-300);
-  --secondary-foreground: var(--color-ink-900);
-  --muted: var(--color-cloud-300);
-  --muted-foreground: var(--color-ink-700);
-  --accent: var(--color-cloud-300);
-  --accent-foreground: var(--color-ink-900);
-  --destructive: var(--color-coral-600);
-  --border: var(--color-ink-900);
-  --input: var(--color-ink-900);
-  --ring: var(--color-gold-500);
-}
-
-@utility pixel-notch {
-  clip-path: polygon(
-    0 8px,
-    8px 0,
-    100% 0,
-    100% calc(100% - 8px),
-    calc(100% - 8px) 100%,
-    0 100%
-  );
-}
-
-@utility pixel-notch-sm {
-  clip-path: polygon(
-    0 4px,
-    4px 0,
-    100% 0,
-    100% calc(100% - 4px),
-    calc(100% - 4px) 100%,
-    0 100%
-  );
-}
-
-@utility pixelated {
-  image-rendering: pixelated;
+  --background: var(--color-ink-900);
+  --foreground: var(--color-cloud-100);
+  --card: var(--color-ink-800);
+  --card-foreground: var(--color-cloud-100);
+  --popover: var(--color-ink-800);
+  --popover-foreground: var(--color-cloud-100);
+  --primary: var(--color-red-500);
+  --primary-foreground: var(--color-cloud-50);
+  --secondary: var(--color-ink-700);
+  --secondary-foreground: var(--color-cloud-100);
+  --muted: var(--color-ink-700);
+  --muted-foreground: var(--color-ink-300);
+  --accent: var(--color-ink-700);
+  --accent-foreground: var(--color-cloud-100);
+  --destructive: var(--color-red-600);
+  --border: var(--color-ink-600);
+  --input: var(--color-ink-600);
+  --ring: var(--color-red-500);
 }
 
 @utility scrollbar-hide {
@@ -237,28 +182,19 @@
   }
   html {
     @apply scroll-smooth font-sans;
-    scroll-snap-type: y proximity;
   }
   body {
-    @apply bg-sky-100 text-ink-800;
+    @apply bg-cloud-100 text-ink-900;
   }
   section[id] {
     scroll-margin-top: 4.5rem;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
   }
   ::selection {
-    background-color: var(--color-gold-200);
+    background-color: var(--color-red-100);
+    color: var(--color-ink-900);
   }
   :focus-visible {
-    outline: 3px solid var(--color-gold-500);
+    outline: 3px solid var(--color-red-500);
     outline-offset: 2px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-    scroll-snap-type: none;
   }
 }

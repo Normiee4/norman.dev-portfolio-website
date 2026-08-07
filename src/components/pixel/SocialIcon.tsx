@@ -1,13 +1,11 @@
-import type { PxlKitData } from "@pxlkit/core";
-import { Message, UserGroup, Hashtag } from "@pxlkit/social";
+import { Mail, SquareUser, Music2 } from "lucide-react";
 import type { SocialIconKind } from "@/lib/content";
-import PxlIcon from "./PxlIcon";
 
-const icons: Record<SocialIconKind, PxlKitData> = {
-  envelope: Message,
-  linkedin: UserGroup,
-  tiktok: Hashtag,
-};
+const icons = {
+  envelope: Mail,
+  linkedin: SquareUser,
+  tiktok: Music2,
+} as const;
 
 type SocialIconProps = {
   kind: SocialIconKind;
@@ -15,5 +13,6 @@ type SocialIconProps = {
 };
 
 export default function SocialIcon({ kind, className }: SocialIconProps) {
-  return <PxlIcon icon={icons[kind]} className={className} />;
+  const Icon = icons[kind];
+  return <Icon className={className} aria-hidden="true" />;
 }

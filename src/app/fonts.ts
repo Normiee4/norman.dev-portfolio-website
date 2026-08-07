@@ -1,19 +1,13 @@
-import { Silkscreen, Press_Start_2P, Quicksand, Space_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, Space_Mono } from "next/font/google";
 
-export const silkscreen = Silkscreen({
-  variable: "--font-silkscreen",
+export const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
-export const pressStart2p = Press_Start_2P({
-  variable: "--font-press-start",
-  subsets: ["latin"],
-  weight: "400",
-});
-
-export const quicksand = Quicksand({
-  variable: "--font-quicksand",
+export const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
