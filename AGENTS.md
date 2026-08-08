@@ -4,7 +4,7 @@ This file governs any AI coding agent (Claude Code, Codex, Cursor, etc.) working
 
 The git repo and all project files live at the repo root. Run all commands from the repo root. `CLAUDE.md` is a one-line redirect to this file — keep it in sync if the header changes.
 
-**Current state:** The site was redesigned from the original "Cloudy Sky × Pixel Skeuomorphism" into a **Red/Black/White professional brand identity** (DESIGN.md v2). All landing sections are built — fonts (Space Grotesk + Inter + Space Mono), full palette, Nav, Hero ("Norman Bautista" + role line), About (photo tile), Skills, Projects (single-card flip carousel), Experience (clean timeline card), Achievements (compact two-card strip: Awards & Activities + Certifications), Connect (form wiring to `/api/contact`), Footer, and a static subtle-gradient `SkyLayer` remnant. Pixel fonts, sprites, corner-notches, hard shadows, and game-language copy ("Quest Log", "Field Notes", "Send a Pigeon") have been removed. Responsive pass is done — mobile-first: single-column base, `sm:480 / md:768 / lg:1024 / xl:1280` breakpoints. `content.ts` holds all copy from §6. Remaining per §5: `/projects/[slug]` case-study pages if Norman opts in (open decision). In §3, (✓) marks files that exist today. The Resend package is installed; the route exists but needs `RESEND_API_KEY` in `.env.local` to actually send.
+**Current state:** The site was redesigned from the original "Cloudy Sky × Pixel Skeuomorphism" into a **Red/Black/White professional brand identity** (DESIGN.md v2). All landing sections are built — fonts (Space Grotesk + Inter + Space Mono), full palette, Nav, Hero (profile photo + "Norman Bautista" + role line), About (photo GlowCard), Skills, Projects (single-card 3D flip carousel), Experience (GlowCard timeline), Achievements (compact GlowCard strip: Awards & Activities + Certifications), Connect (form wiring to `/api/contact`), Footer, and a static subtle-gradient `SkyLayer` remnant. Pixel fonts, sprites, corner-notches, hard shadows, and game-language copy ("Quest Log", "Field Notes", "Send a Pigeon") have been removed. Responsive pass is done — mobile-first: single-column base, `sm:480 / md:768 / lg:1024 / xl:1280` breakpoints. `content.ts` holds all copy from §6. Remaining per §5: `/projects/[slug]` case-study pages if Norman opts in (open decision). In §3, (✓) marks files that exist today. The Resend package is installed; the route exists but needs `RESEND_API_KEY` in `.env.local` to actually send.
 
 ---
 
@@ -87,14 +87,16 @@ Steps 1–12 are done under the v2 design system. Remaining work is the open dec
 2. ✅ Root layout + global CSS variables (colors, spacing scale from DESIGN.md §4.3)
 3. ✅ Nav (sticky, hairline-bordered)
 4. ✅ Hero — headline, role line, subtle static gradient background
-5. ✅ About (NB monogram tile)
+5. ✅ About (photo tile)
 6. ✅ Skills / Stack grid
-7. ✅ Projects (scroll-snap carousel — see DESIGN.md §4.1)
+7. ✅ Projects (single-card flip carousel — see DESIGN.md §3.8)
 8. ✅ Experience
-9. ✅ Connect (form + `/api/contact` route)
-10. ✅ Footer
-11. ✅ Accessibility pass (DESIGN.md §5): contrast check, focus states, `prefers-reduced-motion` fallback
-12. ✅ Responsive pass across all breakpoints (DESIGN.md §4.4)
+9. ✅ Achievements (compact GlowCard strip: Awards & Activities + Certifications)
+10. ✅ Connect (form + `/api/contact` route)
+11. ✅ Footer
+12. ✅ Accessibility pass (DESIGN.md §5): contrast check, focus states, `prefers-reduced-motion` fallback
+13. ✅ Responsive pass across all breakpoints (DESIGN.md §4.4)
+14. ✅ GlowCard spotlight surfaces (About, Experience, Achievements — DESIGN.md §3.6a)
 
 After each section, do a quick self-check against the DESIGN.md §3 non-negotiables checklist before moving to the next.
 
@@ -183,12 +185,12 @@ Role: Sole Fullstack Developer
 
 | Section | Primary content |
 |---|---|
-| Hero | Name, title framing ("Fullstack Developer" + "BSIT '27"), one-line hook drawn from §6.2, primary CTA → Connect, secondary CTA → Projects |
-| About | Expanded §6.2 summary in first-person, conversational register (per DESIGN.md §5 writing rules — active voice, plain verbs) |
+| Hero | Name, title framing ("Fullstack Developer" + "BSIT '27"), one-line hook drawn from §6.2, circular profile photo, primary CTA → Connect, secondary CTA → Projects |
+| About | Expanded §6.2 summary in first-person, conversational register (per DESIGN.md §5 writing rules — active voice, plain verbs); photo tile in a GlowCard |
 | Skills | §6.3, grouped exactly as 4 categories, mono tag chips |
 | Projects | §6.5, single-card carousel with 3D flip transition, prev/next + dots, Zen-Berry gets the "LIVE" badge treatment |
-| Experience | §6.4, clean timeline card per DESIGN.md §4.1 |
-| Achievements | §6.6 + §6.7, compact two-card strip — Awards & Activities (achievement chips) and Certifications |
+| Experience | §6.4, clean timeline GlowCard per DESIGN.md §4.1 |
+| Achievements | §6.6 + §6.7, compact two-card GlowCard strip — Awards & Activities and Certifications |
 | Connect | Contact form (name/email/message) + email/LinkedIn direct links, clean form card per DESIGN.md §4.1 |
 | Footer | Education (§6.8) condensed to one line, copyright, small social/contact icon row |
 

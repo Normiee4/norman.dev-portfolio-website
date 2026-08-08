@@ -126,7 +126,7 @@ Three roles. All fonts are free/Google Fonts, loaded via `next/font`.
 ### 3.1 Borders
 - Cards use a **1px hairline `cloud-400` border** — soft and subtle, never black, never chunky
 - Interactive elements that need edge definition (buttons) use fill contrast instead of thick borders
-- Border-radius: **8–12px** (`--radius: 0.625rem`). No 0px, no pixel-notches, no hard-cut corners
+- Card radius: **`rounded-2xl`** (18px, `calc(var(--radius) * 1.8)` with `--radius: 0.625rem`). Controls/buttons: `rounded-lg`. No 0px, no pixel-notches, no hard-cut corners
 
 ### 3.2 Surfaces
 - Cards sit on `cloud-50` with a soft shadow — elevation via depth, not outline
@@ -156,11 +156,19 @@ Disabled:  opacity-50, pointer-events-none
 ```
 - Smooth color transitions (~150ms), no hard "press" transform
 
-### 3.6 Cards (projects, skills, experience, achievements)
-- `cloud-50` fill, 1px `cloud-400` hairline border, `rounded-xl`, `shadow-card`
+### 3.6 Cards (standard)
+- `cloud-50` fill, 1px `cloud-400` hairline border, `rounded-2xl`, `shadow-card`
+- Used by Skills category cards, Connect form, and the Projects card
 - Project cards: clean product cards with a mono role tag, Space Grotesk title, Inter summary, tag chips, and a "View project" link with an `ArrowUpRight` icon
-- Achievements/certification cards: same card recipe, header is a mono label with a small lucide icon (`Trophy`, `BadgeCheck`) preceding it, body is a compact bullet list with `red-600` dot markers
 - Hover: lift `-translate-y-1` + `shadow-card-lg`, no rotation
+
+### 3.6a Spotlight cards (GlowCard)
+- **Signature interactive surface** used by the About, Experience, and Achievements cards — a white card with a **light crimson spotlight** that follows the pointer
+- Implementation: `src/components/ui/spotlight-card.tsx`, consumed as `<GlowCard glowColor="crimson" customSize>`
+- Look: near-white surface (`hsl(356 45% 97% / 0.9)`), `rounded-2xl`, soft shadow, plus a pointer-tracked crimson radial glow (opacity ~0.22, lightness ~68) and a matching rounded glow ring (`--glow-radius: 18` to match `rounded-2xl`)
+- Text inside stays the standard dark-on-light recipe (`ink-900`/`ink-700`); the card body remains white
+- Size via `customSize` + `className` (e.g. `h-full` / `w-full`) rather than the fixed `sm/md/lg` presets when embedded in section grids
+- Pointer tracking is a light `pointermove` listener with `touchAction: none`; respects `prefers-reduced-motion` by rendering statically
 
 ### 3.7 Tag / badge chips
 - Tech tags: `cloud-100` fill, `cloud-300` 1px border, Space Mono 11–12px uppercase, `ink-700` text
@@ -168,6 +176,7 @@ Disabled:  opacity-50, pointer-events-none
 
 ### 3.8 Motion
 - One motion language: **smooth and subtle** — staggered `Reveal` scroll entrances (`motion/react`), gentle hover lifts, smooth transitions
+- Projects carousel: single-card view with a **3D flip transition** (`rotateY` 90°→0°, `mode="wait"`, ~400ms) driven by arrow buttons and dots; `prefers-reduced-motion` falls back to an instant swap
 - No stepped/instant transitions, no hard offset pops, no continuous ambient drift
 - Everything respects `prefers-reduced-motion` (Reveal renders static; no infinite animations)
 
@@ -178,12 +187,12 @@ Disabled:  opacity-50, pointer-events-none
 ### 4.1 Page structure (single landing page, section anchors)
 ```
 [Nav — sticky, cloud-50 bg with backdrop blur, hairline bottom border, monogram left / anchor-links right]
-[Hero — full viewport height, subtle gradient bg, "Norman Bautista" headline with red accent word, mono role line, two CTAs]
-[About — two-column: NB monogram tile left, Inter bio right]
+[Hero — full viewport height, subtle gradient bg, circular profile photo with red gradient ring, "Norman Bautista" headline with red accent word, mono role line, two CTAs]
+[About — two-column: photo tile inside a crimson GlowCard left, Inter bio right]
 [Skills / Stack — grid of category cards with mono tag chips]
-[Projects — horizontal scroll-snap carousel (Zen-Berry / Verifi PH / Ambag), clean product cards, arrow buttons + dots]
-[Experience — clean timeline card: FocusLab-Tech Corp, Fullstack Dev Intern, Dec 2025–Jun 2026]
-[Achievements — compact two-card strip: Awards & Activities | Certifications]
+[Projects — single-card carousel with 3D flip transition (Zen-Berry / Verifi PH / Ambag), arrow buttons + dots, one card per dot]
+[Experience — crimson GlowCard timeline: FocusLab-Tech Corp, Fullstack Dev Intern, Dec 2025–Jun 2026]
+[Achievements — compact two-card GlowCard strip: Awards & Activities | Certifications]
 [Connect — contact form (name/email/message) + direct contact links]
 [Footer — black (ink-900), cloud-50 text, small icon links]
 ```
