@@ -1,7 +1,9 @@
+import Image from "next/image";
 import { hero } from "@/lib/content";
 import Reveal from "@/components/motion/Reveal";
 import Parallax from "@/components/motion/Parallax";
 import TypingText from "@/components/motion/TypingText";
+import profilePic from "../../../assets/images/linkedin_profile_pic.jpg";
 
 const primaryCtaClasses =
   "inline-flex items-center justify-center rounded-lg bg-ink-900 px-7 py-3 text-sm font-semibold text-cloud-50 shadow-card-sm transition-[background-color,transform,box-shadow] duration-150 hover:bg-ink-700 hover:shadow-card";
@@ -16,6 +18,21 @@ export default function Hero() {
       className="flex min-h-svh flex-col items-center justify-center px-4 py-16 text-center"
     >
       <Parallax amount={16}>
+        <Reveal delay={0}>
+          <div className="mb-6 flex justify-center">
+            <div className="rounded-full bg-gradient-to-tr from-red-500 to-red-300 p-1 shadow-card">
+              <Image
+                src={profilePic}
+                alt="Portrait of Norman Bautista"
+                width={400}
+                height={400}
+                priority
+                className="size-32 rounded-full border-4 border-cloud-50 object-cover sm:size-36"
+              />
+            </div>
+          </div>
+        </Reveal>
+
         <Reveal delay={0.05}>
           <p className="mb-8 font-mono text-xs font-bold uppercase tracking-[0.2em] text-red-600">
             {hero.eyebrow}

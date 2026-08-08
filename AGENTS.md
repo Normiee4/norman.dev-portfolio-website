@@ -4,7 +4,7 @@ This file governs any AI coding agent (Claude Code, Codex, Cursor, etc.) working
 
 The git repo and all project files live at the repo root. Run all commands from the repo root. `CLAUDE.md` is a one-line redirect to this file — keep it in sync if the header changes.
 
-**Current state:** The site was redesigned from the original "Cloudy Sky × Pixel Skeuomorphism" into a **Red/Black/White professional brand identity** (DESIGN.md v2). All landing sections are built — fonts (Space Grotesk + Inter + Space Mono), full palette, Nav, Hero ("Norman Bautista" + role line), About (NB monogram tile), Skills, Projects (scroll-snap carousel), Experience (clean timeline + achievements), Connect (form wiring to `/api/contact`), Footer, and a static subtle-gradient `SkyLayer` remnant. Pixel fonts, sprites, corner-notches, hard shadows, and game-language copy ("Quest Log", "Field Notes", "Send a Pigeon") have been removed. Responsive pass is done — mobile-first: single-column base, `sm:480 / md:768 / lg:1024 / xl:1280` breakpoints. `content.ts` holds all copy from §6. Remaining per §5: `/projects/[slug]` case-study pages if Norman opts in (open decision). In §3, (✓) marks files that exist today. The Resend package is installed; the route exists but needs `RESEND_API_KEY` in `.env.local` to actually send.
+**Current state:** The site was redesigned from the original "Cloudy Sky × Pixel Skeuomorphism" into a **Red/Black/White professional brand identity** (DESIGN.md v2). All landing sections are built — fonts (Space Grotesk + Inter + Space Mono), full palette, Nav, Hero ("Norman Bautista" + role line), About (photo tile), Skills, Projects (single-card flip carousel), Experience (clean timeline card), Achievements (compact two-card strip: Awards & Activities + Certifications), Connect (form wiring to `/api/contact`), Footer, and a static subtle-gradient `SkyLayer` remnant. Pixel fonts, sprites, corner-notches, hard shadows, and game-language copy ("Quest Log", "Field Notes", "Send a Pigeon") have been removed. Responsive pass is done — mobile-first: single-column base, `sm:480 / md:768 / lg:1024 / xl:1280` breakpoints. `content.ts` holds all copy from §6. Remaining per §5: `/projects/[slug]` case-study pages if Norman opts in (open decision). In §3, (✓) marks files that exist today. The Resend package is installed; the route exists but needs `RESEND_API_KEY` in `.env.local` to actually send.
 
 ---
 
@@ -53,7 +53,7 @@ Do not add GSAP, styled-components, Emotion, or a second animation library. Do n
     /fonts.ts              (✓) next/font declarations
     /api/contact/route.ts  (✓) POST handler, calls Resend (needs RESEND_API_KEY in .env.local to send)
   /components
-    /sections/             (✓) one file per page section (Nav, Hero, About, Skills, Projects, Experience, Connect, Footer)
+    /sections/             (✓) one file per page section (Nav, Hero, About, Skills, Projects, Experience, Achievements, Connect, Footer)
     /ui/                   (✓) ShadCN components (button, card, input, label, textarea), overridden per DESIGN.md
     /pixel/                (✓) legacy dir retained for SkyLayer (now a static gradient); Cloud/Sun/Moon/Star/Bird/Avatar sprites deleted, PxlIcon/SocialIcon replaced by lucide-react
     /motion/               (✓) Reveal (scroll entrance)
@@ -186,8 +186,9 @@ Role: Sole Fullstack Developer
 | Hero | Name, title framing ("Fullstack Developer" + "BSIT '27"), one-line hook drawn from §6.2, primary CTA → Connect, secondary CTA → Projects |
 | About | Expanded §6.2 summary in first-person, conversational register (per DESIGN.md §5 writing rules — active voice, plain verbs) |
 | Skills | §6.3, grouped exactly as 4 categories, mono tag chips |
-| Projects | §6.5, scroll-snap carousel with prev/next + dots, Zen-Berry gets the "LIVE" badge treatment |
-| Experience | §6.4, clean timeline card per DESIGN.md §4.1, achievements (§6.6) as a compact badge row underneath |
+| Projects | §6.5, single-card carousel with 3D flip transition, prev/next + dots, Zen-Berry gets the "LIVE" badge treatment |
+| Experience | §6.4, clean timeline card per DESIGN.md §4.1 |
+| Achievements | §6.6 + §6.7, compact two-card strip — Awards & Activities (achievement chips) and Certifications |
 | Connect | Contact form (name/email/message) + email/LinkedIn direct links, clean form card per DESIGN.md §4.1 |
 | Footer | Education (§6.8) condensed to one line, copyright, small social/contact icon row |
 
@@ -206,7 +207,7 @@ Per `@DESIGN.md` §5 (writing-in-design) and general portfolio-copy sense:
 
 ## 9. Open Decisions (ask Norman before implementing)
 
-- [ ] Whether to include Certifications (§6.7) as a visible section at all, or drop for v1
-- [ ] Whether achievements (§6.6) live inside Experience or as their own thin strip
 - [ ] Whether to add per-project case-study subpages (`/projects/[slug]`) in v1 or keep everything on the single landing page for now
 - [ ] Final CTA destination — resume PDF download link, or contact form only
+
+*Resolved: Certifications (§6.7) and achievements (§6.6) now live in a compact dedicated Achievements section (Awards & Activities + Certifications), added after Experience.*

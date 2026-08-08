@@ -26,7 +26,7 @@ export default function Skills() {
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-md border border-cloud-300 bg-cloud-100 px-2.5 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-ink-700 transition-[background-color,border-color] duration-150 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                      className="rounded-md border border-cloud-300 bg-cloud-100 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-700 transition-[background-color,border-color] duration-150 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
                     >
                       {item}
                     </li>

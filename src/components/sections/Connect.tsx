@@ -137,7 +137,7 @@ export default function Connect() {
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="inline-flex justify-center rounded-lg bg-ink-900 px-4 py-3 text-sm font-semibold text-cloud-50 shadow-card-sm transition-[background-color,transform,box-shadow] duration-150 hover:bg-ink-700 hover:shadow-card active:translate-y-px disabled:pointer-events-none disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center rounded-lg bg-ink-900 px-4 py-3 text-sm font-semibold text-cloud-50 shadow-card-sm transition-[background-color,transform,box-shadow] duration-150 hover:bg-ink-700 hover:shadow-card active:translate-y-px disabled:pointer-events-none disabled:opacity-50"
                   >
                     {status === "sending" ? "Sending..." : "Send message"}
                   </button>

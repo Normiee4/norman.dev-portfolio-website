@@ -156,9 +156,10 @@ Disabled:  opacity-50, pointer-events-none
 ```
 - Smooth color transitions (~150ms), no hard "press" transform
 
-### 3.6 Cards (projects, skills, experience)
+### 3.6 Cards (projects, skills, experience, achievements)
 - `cloud-50` fill, 1px `cloud-400` hairline border, `rounded-xl`, `shadow-card`
 - Project cards: clean product cards with a mono role tag, Space Grotesk title, Inter summary, tag chips, and a "View project" link with an `ArrowUpRight` icon
+- Achievements/certification cards: same card recipe, header is a mono label with a small lucide icon (`Trophy`, `BadgeCheck`) preceding it, body is a compact bullet list with `red-600` dot markers
 - Hover: lift `-translate-y-1` + `shadow-card-lg`, no rotation
 
 ### 3.7 Tag / badge chips
@@ -182,6 +183,7 @@ Disabled:  opacity-50, pointer-events-none
 [Skills / Stack — grid of category cards with mono tag chips]
 [Projects — horizontal scroll-snap carousel (Zen-Berry / Verifi PH / Ambag), clean product cards, arrow buttons + dots]
 [Experience — clean timeline card: FocusLab-Tech Corp, Fullstack Dev Intern, Dec 2025–Jun 2026]
+[Achievements — compact two-card strip: Awards & Activities | Certifications]
 [Connect — contact form (name/email/message) + direct contact links]
 [Footer — black (ink-900), cloud-50 text, small icon links]
 ```
@@ -208,8 +210,8 @@ Disabled:  opacity-50, pointer-events-none
 ```
 - Mobile-first: every section renders single-column at base; layouts widen at breakpoints
 - Hero headline: `text-4xl` below `--bp-sm`, `text-5xl` at `sm`, `text-6xl` at `lg`
-- Grids: Skills 1-col → 2-col at `sm` → 4-col at `lg`; Connect 1-col → 2-col at `lg`; About 1-col → 2-col at `md`
-- Project cards: scroll-snap carousel, cards `w-[85%]` capped at `max-w-md`, swipeable on touch
+- Grids: Skills 1-col → 2-col at `sm` → 4-col at `lg`; Connect 1-col → 2-col at `lg`; About 1-col → 2-col at `md`; Achievements 1-col → 2-col at `lg`
+- Project cards: single focused card with a 3D flip transition (rotateY) driven by arrows + dots — one card per dot, `mode="wait"` flip, `prefers-reduced-motion` falls back to an instant swap
 
 ---
 

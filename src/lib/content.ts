@@ -40,7 +40,7 @@ export const navLinks = [
   { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
-  { label: "Work", href: "#projects" },
+  { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Connect", href: "#connect" },
 ];
@@ -144,14 +144,28 @@ export const experience = {
 };
 
 export const achievements = {
-  eyebrow: "Achievements",
-  headingLead: "Achievements &",
-  headingAccent: "Activities",
+  eyebrow: "Recognition",
+  headingLead: "Proof of",
+  headingAccent: "work",
   items: [
     "Semi-Finalist, BPI Datawave Hackathon 2025",
     "Top 5, Community Votes — Devkada: Codekada Hackathon 2026",
     "Software Development Team Lead, AWS Learning Club – Alpha",
     "Volunteer Member, Workflow PH",
+  ],
+};
+
+export const certifications = {
+  title: "Certifications",
+  items: [
+    "DICT-WD001: Principles of Web Development and Introduction to HTML",
+    "DICT-WD002: Designing a Website using HTML and CSS",
+    "DICT-WD003: Basic JavaScript for Web Development",
+    "freeCodeCamp: Responsive Web Design",
+    "freeCodeCamp: JavaScript Data Structures and Algorithms",
+    "DataCamp: Introduction to SQL",
+    "DataCamp: Intermediate SQL",
+    "DataCamp: Docker Containerization and Virtualization",
   ],
 };
 
@@ -249,14 +263,3 @@ export const footer = {
   education: "BSIT · Rizal Technological University · Class of 2027",
   copyright: `© ${new Date().getFullYear()} Norman Enricko B. Bautista`,
 };
-
-export const certifications = [
-  "DICT-WD001: Principles of Web Development and Introduction to HTML",
-  "DICT-WD002: Designing a Website using HTML and CSS",
-  "DICT-WD003: Basic JavaScript for Web Development",
-  "freeCodeCamp: Responsive Web Design",
-  "freeCodeCamp: JavaScript Data Structures and Algorithms",
-  "DataCamp: Introduction to SQL",
-  "DataCamp: Intermediate SQL",
-  "DataCamp: Docker Containerization and Virtualization",
-];
