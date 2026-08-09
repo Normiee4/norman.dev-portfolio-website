@@ -1,7 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Check } from "lucide-react";
 import { connect, socials } from "@/lib/content";
+import { sendContactMessage } from "@/lib/email";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/motion/Reveal";
 import SocialIcon from "@/components/pixel/SocialIcon";
@@ -9,31 +12,45 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error" | "cooldown";
+
+const RATE_LIMIT_MS = 10_000;
+const SENT_DURATION_MS = 3_500;
 
 export default function Connect() {
   const [status, setStatus] = useState<Status>("idle");
+  const lastSentRef = useRef(0);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (status !== "sent") return;
+    const timer = setTimeout(() => setStatus("idle"), SENT_DURATION_MS);
+    return () => clearTimeout(timer);
+  }, [status]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus("sending");
     const form = e.currentTarget;
+    const now = Date.now();
+
+    if (now - lastSentRef.current < RATE_LIMIT_MS) {
+      setStatus("cooldown");
+      return;
+    }
+    lastSentRef.current = now;
+    setStatus("sending");
+
     const formData = new FormData(form);
+    const name = String(formData.get("from_name") ?? "");
+    const email = String(formData.get("reply_to") ?? "");
+    const message = String(formData.get("message") ?? "");
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.get("name"),
-          email: formData.get("email"),
-          message: formData.get("message"),
-        }),
-      });
-      if (!res.ok) throw new Error("Request failed");
+      await sendContactMessage({ name, email, message });
       setStatus("sent");
       form.reset();
-    } catch {
+    } catch (error) {
+      console.error("EmailJS failed:", error);
       setStatus("error");
     }
   };
@@ -89,7 +106,7 @@ export default function Connect() {
                   </Label>
                   <Input
                     id="name"
-                    name="name"
+                    name="from_name"
                     required
                     maxLength={80}
                     placeholder="Ada Lovelace"
@@ -106,7 +123,7 @@ export default function Connect() {
                   </Label>
                   <Input
                     id="email"
-                    name="email"
+                    name="reply_to"
                     type="email"
                     required
                     maxLength={120}
@@ -134,17 +151,61 @@ export default function Connect() {
                 </div>
 
                 <div className="flex flex-col gap-3">
-                  <button
+                  <motion.button
                     type="submit"
-                    disabled={status === "sending"}
-                    className="inline-flex w-full items-center justify-center rounded-lg bg-ink-900 px-4 py-3 text-sm font-semibold text-cloud-50 shadow-card-sm transition-[background-color,transform,box-shadow] duration-150 hover:bg-ink-700 hover:shadow-card active:translate-y-px disabled:pointer-events-none disabled:opacity-50"
+                    disabled={status === "sending" || status === "cooldown"}
+                    animate={status === "sent" ? "sent" : status === "sending" ? "sending" : "idle"}
+                    variants={{
+                      idle: { scale: 1 },
+                      sending: { scale: 0.98 },
+                      sent: { scale: 1 },
+                    }}
+                    transition={
+                      reducedMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 400, damping: 25 }
+                    }
+                    className={`inline-flex w-full items-center justify-center rounded-lg px-4 py-3 text-sm font-semibold shadow-card-sm transition-[background-color,box-shadow] duration-150 hover:shadow-card active:translate-y-px disabled:pointer-events-none disabled:opacity-50 ${
+                      status === "sent"
+                        ? "bg-red-600 text-cloud-50"
+                        : "bg-ink-900 text-cloud-50 hover:bg-ink-700"
+                    }`}
                   >
-                    {status === "sending" ? "Sending..." : "Send message"}
-                  </button>
+                    <AnimatePresence mode="wait" initial={false}>
+                      {status === "sent" ? (
+                        <motion.span
+                          key="sent"
+                          initial={{ opacity: 0, scale: 0.6 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={
+                            reducedMotion
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 500, damping: 30 }
+                          }
+                          className="inline-flex items-center gap-2"
+                        >
+                          <Check className="h-4 w-4" aria-hidden="true" />
+                          Message sent!
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          key="label"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: reducedMotion ? 0 : 0.15 }}
+                          className="inline-flex items-center justify-center gap-2"
+                        >
+                          {status === "sending" ? "Sending..." : "Send message"}
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </motion.button>
 
-                  {status === "sent" && (
+                  {status === "cooldown" && (
                     <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-red-600">
-                      Message sent — talk soon!
+                      Slow down — one message per 10 seconds.
                     </p>
                   )}
                   {status === "error" && (

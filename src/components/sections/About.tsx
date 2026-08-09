@@ -17,7 +17,7 @@ export default function About() {
             <GlowCard glowColor="crimson" customSize className="h-full">
               <div className="flex h-full flex-col p-2 text-ink-900 md:p-3">
                 <div className="flex justify-center">
-                  <div className="rounded-2xl bg-gradient-to-tr from-red-500 to-red-300 p-1">
+                  <div className="rounded-2xl bg-linear-to-tr from-red-500 to-red-300 p-1">
                     <Image
                       src={profilePic}
                       alt={`Portrait of ${identity.name}`}
