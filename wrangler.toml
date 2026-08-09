@@ -1,0 +1,11 @@
+name = "norman-dev-porfolio-website"
+main = "src/index.js"
+
+[assets]
+directory = "./out"
+
+# IMPORTANT: Add this SPA rule if you have client-side routing 
+# (React Router, Next.js App Router, etc.). It tells Cloudflare 
+# to serve index.html for unmatched routes.
+[assets.routing]
+style = "SPA"
