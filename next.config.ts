@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import "@cloudflare/next-on-pages";
 
 const nextConfig = {
   output: 'export', // Tells Next.js to output pure HTML/CSS/JS
