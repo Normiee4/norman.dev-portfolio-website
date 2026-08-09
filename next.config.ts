@@ -1,13 +1,10 @@
 import type { NextConfig } from "next";
-import "@cloudflare/next-on-pages";
 
-const nextConfig = {
-  output: 'export', // Tells Next.js to output pure HTML/CSS/JS
+const nextConfig: NextConfig = {
+  output: 'export', // Forces Next.js to compile static HTML/CSS/JS files
   images: {
-    unoptimized: true, // Prevents build errors by disabling the Node.js image server
+    unoptimized: true, // Required for static exports
   },
 };
-
-module.exports = nextConfig;
 
 export default nextConfig;
