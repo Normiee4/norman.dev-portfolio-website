@@ -188,6 +188,46 @@ export const projects = {
   headingAccent: "Work",
   items: [
     {
+      name: "Enviabl",
+      kind: "Commercial Website - Work Output",
+      role: "Web Developer",
+      stack: ["Next.js", "ShadCN", "Tailwind CSS", "SEO"],
+      problem:
+        "Enviabl — FocusLab-Tech's flagship SaaS product — needed a commercial web presence that could turn product interest into sales conversations and qualified leads.",
+      purpose:
+        "A product marketing site that showcases Enviabl's value, supports the sales funnel, and captures leads — designed around the product's brand identity and theme.",
+      highlights: [
+        "Built to directly support sales and lead-generation for the flagship product",
+        "UI designed around Enviabl's official branding, theme, and product identity",
+        "Next.js with ShadCN and Tailwind CSS for a fast, consistent interface",
+        "SEO implemented to improve organic discoverability and inbound reach",
+      ],
+      summary:
+        "Designed and built the commercial website for Enviabl — from brand-aligned UI to SEO — shipping a production Next.js site that supports sales and lead generation.",
+      live: true,
+      url: "https://enviabl.com/",
+    },
+    {
+      name: "FocusLab-Tech Corp.",
+      kind: "Commercial Website - Work Output",
+      role: "Web Developer",
+      stack: ["Next.js", "ShadCN", "Tailwind CSS", "SEO"],
+      problem:
+        "FocusLab-Tech Corp. needed a professional company website that clearly communicated its identity, services, and credibility to prospective clients and hires.",
+      purpose:
+        "A corporate site that presents FocusLab's brand, offerings, and culture — designed from their official identity system and optimized for search visibility.",
+      highlights: [
+        "Designed and built around FocusLab's company identity, branding, and theme",
+        "Next.js with ShadCN and Tailwind CSS for a clean, maintainable UI",
+        "SEO wired in to strengthen the company's digital footprint",
+        "Launched as a production site supporting sales and lead-generation efforts",
+      ],
+      summary:
+        "Designed and launched the FocusLab-Tech corporate website — aligning every page with the company's brand identity and shipping a fast, SEO-ready Next.js site.",
+      live: true,
+      url: "https://focuslabtech.com/",
+    },
+    {
       name: "Verifi PH",
       kind: "Hackathon Project",
       role: "Sole Backend Developer",
